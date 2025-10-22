@@ -3,7 +3,7 @@
 
 import { MapContainer, TileLayer, Polyline, Marker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import L from "leaflet";
+import * as L from "leaflet"; // <- en TS, mejor namespace import
 
 const startIcon = new L.DivIcon({
   className: "bg-transparent",
@@ -23,9 +23,14 @@ const endIcon = new L.DivIcon({
 
 // Ruta aproximada para “parecerse” al trazo del mockup
 const path: [number, number][] = [
-  [40.7302, -73.995], [40.7309, -73.9944], [40.7315, -73.9935],
-  [40.7322, -73.9938], [40.7328, -73.9931], [40.7336, -73.9936],
-  [40.7341, -73.9927], [40.7352, -73.9929],
+  [40.7302, -73.995],
+  [40.7309, -73.9944],
+  [40.7315, -73.9935],
+  [40.7322, -73.9938],
+  [40.7328, -73.9931],
+  [40.7336, -73.9936],
+  [40.7341, -73.9927],
+  [40.7352, -73.9929],
 ];
 
 export default function RunMap() {
@@ -41,14 +46,12 @@ export default function RunMap() {
         className="h-full w-full grayscale-[15%]"
       >
         <TileLayer
-          // OpenStreetMap (obligatorio mantener atribución — la mostramos fuera)
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution='&copy; OpenStreetMap contributors'
         />
         <Polyline
           positions={path}
           pathOptions={{
-            color: "#f5a524", // amarillo/naranja
+            color: "#f5a524",
             weight: 6,
             opacity: 0.95,
             lineJoin: "round",
@@ -65,9 +68,9 @@ export default function RunMap() {
         <div className="text-[11px] -mt-0.5 opacity-80">Km</div>
       </div>
 
-      {/* Atribución OSM mínima (fuera de la vista del usuario final si lo prefieres) */}
+      {/* Atribución OSM */}
       <div className="absolute right-4 bottom-3 text-[10px] text-black/50 bg-white/70 rounded px-1.5 py-0.5">
-        © OpenStreetMap
+        © OpenStreetMap contributors
       </div>
     </div>
   );
