@@ -1,0 +1,20 @@
+/* app/globals.css */
+@import "tailwindcss";
+
+/* Fuentes del sistema y suavizado */
+:root { color-scheme: light; }
+html, body { height: 100%; }
+
+/* Sombra suave tipo "card" del móvil y fondo radial */
+.bg-radial-yellow {
+  background:
+    radial-gradient(600px 600px at 80% 60%, #f6d36240, #00000000 60%),
+    radial-gradient(700px 700px at 10% -10%, #f6d36230, #00000000 40%),
+    #faefe0;
+}
+
+/* Para Leaflet (el contenedor debe tener alto explícito) */
+.leaflet-container {
+  font: inherit;
+}
+.leaflet-control-container { display: none; } /* ocultar controles para clonar el diseño */
